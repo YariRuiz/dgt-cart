@@ -16,7 +16,11 @@ export const createPoster = async (req, res) => {
 export const updatePoster = async (req, res) => {
   const poster = await Poster.findByIdAndUpdate(req.params.id, req.body, {
     new: true,
+    runValidators: true,
   });
+  if (!poster) {
+    return res.status(404).json({ error: "Póster no encontrado" });
+  }
   res.json(poster);
 };
 
