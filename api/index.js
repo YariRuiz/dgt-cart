@@ -10,6 +10,7 @@ const PORT = process.env.PORT || 3000;
 
 
 app.use(express.json())
+app.use('/uploads', express.static('uploads'))
 app.use('/api/posters', posterRoutes)
 
 app.use(errorHandler)
