@@ -6,10 +6,13 @@ import {
   deletePoster,
 } from "./poster.controller.js";
 
+
+import { upload } from "../../middlewares/upload.js";
+
 const router = Router();
 
 router.get("/", getPosters);
-router.post("/", createPoster);
+router.post("/", upload.single('imagen'), createPoster);
 router.put("/:id", updatePoster);
 router.delete("/:id", deletePoster);
 

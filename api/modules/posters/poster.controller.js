@@ -6,7 +6,7 @@ export const getPosters = async (req, res) => {
 };
 
 export const createPoster = async (req, res) => {
-  const poster = new Poster(req.body);
+  const poster = new Poster({...req.body, imagen: req.file?.filename});
   await poster.save();
   res.status(201).json(poster);
 };
